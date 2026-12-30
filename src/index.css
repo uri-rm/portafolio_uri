@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* ───────── TEMA ─────────
+   Cambia estos colores y todo el portafolio cambia. */
+:root {
+  --vsc-activity: #08061a; /* barra de iconos izquierda y de pestañas */
+  --vsc-sidebar: #0c0a20;  /* explorador, tarjetas, modales */
+  --vsc-editor: #100d2a;   /* área de contenido */
+  --vsc-tabs: #08061a;
+  --vsc-border: #221d4d;
+  --vsc-status: #5b21b6;   /* barra de estado (la "azul" de VS Code) */
+  --vsc-accent: #a78bfa;
+  --vsc-hover: #1a1640;
+  --vsc-selected: #2e1f6b;
+  --vsc-text: #d4d2ea;
+  --vsc-muted: #8f8bb8;
+  --vsc-pink: #f472b6;
+  --vsc-cyan: #22d3ee;
+}
+
+/* Expone las variables como clases de Tailwind: bg-vsc-sidebar, text-vsc-muted, etc. */
+@theme inline {
+  --color-vsc-activity: var(--vsc-activity);
+  --color-vsc-sidebar: var(--vsc-sidebar);
+  --color-vsc-editor: var(--vsc-editor);
+  --color-vsc-tabs: var(--vsc-tabs);
+  --color-vsc-border: var(--vsc-border);
+  --color-vsc-status: var(--vsc-status);
+  --color-vsc-accent: var(--vsc-accent);
+  --color-vsc-hover: var(--vsc-hover);
+  --color-vsc-selected: var(--vsc-selected);
+  --color-vsc-text: var(--vsc-text);
+  --color-vsc-muted: var(--vsc-muted);
+  --color-vsc-pink: var(--vsc-pink);
+  --color-vsc-cyan: var(--vsc-cyan);
+
+  --font-ui: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+
+@layer base {
+  /* Tailwind 4 usa currentColor por defecto en los bordes; aquí vuelve al color del tema */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--vsc-border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--vsc-sidebar);
+    color: var(--vsc-text);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Tailwind 4 deja los botones con cursor normal */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--vsc-accent);
+    outline-offset: -1px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3170;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #54489a;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border: 1px solid var(--vsc-border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--vsc-sidebar);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+.architecture-flow {
+  animation: flow 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .architecture-flow {
+    animation: none;
+  }
+}
