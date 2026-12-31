@@ -2,9 +2,9 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-// Si despliegas en GitHub Pages dentro de un subdirectorio
-// (https://usuario.github.io/portafolio/), agrega:  base: "/portafolio/"
 export default defineConfig({
+  // Sitio de usuario (TU-USUARIO.github.io): base "/". Si algún día se publica como repo de proyecto (usuario.github.io/nombre-repo/), debe ser "/nombre-repo/" y las rutas absolutas de /public deberán pasar por import.meta.env.BASE_URL.
+  base: "/",
   plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {
