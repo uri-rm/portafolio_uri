@@ -3,8 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  // Sitio de usuario (TU-USUARIO.github.io): base "/". Si algún día se publica como repo de proyecto (usuario.github.io/nombre-repo/), debe ser "/nombre-repo/" y las rutas absolutas de /public deberán pasar por import.meta.env.BASE_URL.
-  base: "/",
+  base: "/portafolio_uri",
   plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {

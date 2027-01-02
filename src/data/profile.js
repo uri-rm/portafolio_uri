@@ -30,7 +30,7 @@ export const profile = {
 
     
   // Pon tus PDFs en la carpeta /public con estos nombres (o cambia las rutas).
-  cv: { es: "/cv-es.pdf", en: "/cv-en.pdf" },
+  cv: { es: "https://uri-rm.github.io/portafolio_uri/cv-es.pdf", en: "https://uri-rm.github.io/portafolio_uri/cv-en.pdf" },
 
   github: "https://github.com/uri-rm",
   linkedin: "https://www.linkedin.com/in/uriel-rm",
